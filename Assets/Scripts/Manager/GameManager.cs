@@ -5,7 +5,12 @@ using UnityEngine.SceneManagement;
 public class GameManager : MonoBehaviour
 {
     public static GameManager Instance;
-
+    
+    [SerializeField]
+    private DamageNumberPool _pool;
+    
+    public DamageNumberPool DamageNumberPool => _pool;
+    
     [SerializeField]
     private bool _lost;
 
@@ -20,6 +25,7 @@ public class GameManager : MonoBehaviour
 
     [SerializeField]    
     private CaligneaBoss _boss;
+    
     public Player Player => _player;
     
     public Crystal Crystal => _crystal;

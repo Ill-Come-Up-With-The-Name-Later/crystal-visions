@@ -1,7 +1,9 @@
 using System;
 using System.Collections;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
+using Random = UnityEngine.Random;
 
 public class EntityHealth : MonoBehaviour
 {
@@ -62,6 +64,8 @@ public class EntityHealth : MonoBehaviour
     public static event Action<Entity> EntityDies;
 
     public event Action OnHealthChanges;
+
+    public event Action<float> OnAttackedByPlayer;
     
     void Start()
     {
@@ -81,6 +85,7 @@ public class EntityHealth : MonoBehaviour
             Debug.LogError("Health bar not found on " + gameObject.name);
         
         _healthbar.value = 1f;
+        OnAttackedByPlayer += DisplayDamageNumber;
     }
     
     public IEnumerator MakeInvulnerable(float duration)
@@ -106,6 +111,9 @@ public class EntityHealth : MonoBehaviour
 
         if (_entity is Crystal && source is Player)
             return;
+        
+        if(source is Player)
+            OnAttackedByPlayer?.Invoke(damage);
         
         _currentHealth = Math.Max(_currentHealth - damage, 0);
         
@@ -168,5 +176,14 @@ public class EntityHealth : MonoBehaviour
         _dead = true;
         OnDeath?.Invoke();
         EntityDies?.Invoke(_entity);
+    }
+    
+    public void DisplayDamageNumber(float amount)
+    {
+        Vector3 spawnPos = transform.position + Vector3.up * transform.localScale.y 
+                                              + (Vector3)Random.insideUnitCircle * 0.3f;
+
+        DamageNumber popup = GameManager.Instance.DamageNumberPool.Get();
+        popup.Setup(amount, spawnPos);
     }
 }

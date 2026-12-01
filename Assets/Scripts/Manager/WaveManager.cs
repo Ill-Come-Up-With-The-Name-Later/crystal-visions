@@ -120,7 +120,7 @@ public class WaveManager : MonoBehaviour
             yield return new WaitForSeconds(Random.Range(wave.MinSpawnDelay, wave.MaxSpawnDelay));
 
             Vector3 position = transform.position + new Vector3(Random.Range(-40, 40) + 35,
-                3.5f, Random.Range(-40, 40) + 35);
+                3f, Random.Range(-40, 40) + 20);
 
             SpawnEnemy(wave.GetRandomEnemy(), position);
         }
@@ -133,7 +133,7 @@ public class WaveManager : MonoBehaviour
             {
                 Enemy enemy = wave.GuaranteedSpawns[i];
                 Vector3 position = transform.position + new Vector3(Random.Range(-40, 40) + 35,
-                    3.5f, Random.Range(-40, 40) + 35);
+                    3f, Random.Range(-40, 40) + 20);
 
                 SpawnEnemy(enemy, position);
 

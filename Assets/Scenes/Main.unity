@@ -241,6 +241,7 @@ GameObject:
   m_Component:
   - component: {fileID: 358892994}
   - component: {fileID: 358892995}
+  - component: {fileID: 358892996}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -275,11 +276,25 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 41231766665cff840b8133fc83ce1425, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
+  _pool: {fileID: 358892996}
   _lost: 0
   _won: 0
   _player: {fileID: 0}
   _crystal: {fileID: 0}
   _boss: {fileID: 0}
+--- !u!114 &358892996
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 358892993}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45b159f199484cc18a0098c3834898af, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DamageNumberPool
+  _damageNumber: {fileID: 6536601423638514218, guid: 29fba249b11f70c4fa2c73d99bb7458a, type: 3}
 --- !u!1 &404833524
 GameObject:
   m_ObjectHideFlags: 0
@@ -607,6 +622,7 @@ MonoBehaviour:
   _startingWave: 0
   _currentWave: 0
   _enemiesLeftInWave: 0
+  _waveCompleted: 0
 --- !u!4 &841555992
 Transform:
   m_ObjectHideFlags: 0
