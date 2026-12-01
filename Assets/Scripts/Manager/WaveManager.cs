@@ -135,7 +135,14 @@ public class WaveManager : MonoBehaviour
                                new Vector3(Random.Range(-30, 30) + 25, 3.5f, Random.Range(30, 30) + 25);
             SpawnEnemy(enemy, position);
             spawned++;
-            
+
+            if (spawned >= enemiesToSpawn + wave.GuaranteedSpawns.Count)
+            {
+                _spawning = false;
+                _finishedSpawning = true;
+                yield break;
+            }
+
             yield return new WaitForSeconds(wave.GuaranteedSpawnDelay);
         }
         
