@@ -54,6 +54,7 @@ public class CaligneaBoss : MonoBehaviour
         OnBossSpawned?.Invoke(this);
         Health.OnHealthChanges += TriggerHealthChangeEvent;
         _enemy.Health.OnDamageTaken += ShrinkBoundary;
+        _enemy.Health.OnDamageTaken += ReducePatience;
     }
     
     void Update()
@@ -93,11 +94,18 @@ public class CaligneaBoss : MonoBehaviour
         OnPatienceChange -= GainStatBoosts;
         Health.OnHealthChanges -= TriggerHealthChangeEvent;
         _enemy.Health.OnDamageTaken -= ShrinkBoundary;
+        _enemy.Health.OnDamageTaken -= ReducePatience;
     }
 
     void TriggerHealthChangeEvent()
     {
         OnHealthChanged?.Invoke();
+    }
+
+    void ReducePatience(float damage)
+    {
+        _currentPatience = Math.Max(0, _currentPatience - (damage * 0.02f));
+        OnPatienceChange?.Invoke(_currentPatience);
     }
 
     private void GainStatBoosts(float currentPatience)
@@ -106,6 +114,6 @@ public class CaligneaBoss : MonoBehaviour
         
         _enemy.SpeedStat.BonusValue = (1f - patiencePercent) * 5;
         _enemy.DamageStat.BonusValue = (1f - patiencePercent) * _enemy.DamageStat.BaseValue * 0.15f;
-        _enemy.DamageResistanceStat.BonusValue = (1f - patiencePercent) * 0.65f;
+        _enemy.DamageResistanceStat.BonusValue = (1f - patiencePercent) * 0.7f;
     }
 }
