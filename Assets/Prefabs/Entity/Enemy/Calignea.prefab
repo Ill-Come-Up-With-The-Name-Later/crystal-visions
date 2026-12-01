@@ -156,7 +156,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy
   _healthStat:
-    _baseValue: 1500
+    _baseValue: 2000
     _bonusValue: 0
     _multiplier: 0
   _damageStat:
@@ -164,7 +164,7 @@ MonoBehaviour:
     _bonusValue: 0
     _multiplier: 0
   _attackRangeStat:
-    _baseValue: 14
+    _baseValue: 15.5
     _bonusValue: 0
     _multiplier: 0
   _speedStat:
@@ -188,17 +188,17 @@ MonoBehaviour:
   _target: {fileID: 0}
   _attacks:
   - _attack: {fileID: 11400000, guid: f6c2b71a630fc4246aef2d6f0dccfe1d, type: 2}
-    _cooldown: 0.5
+    _cooldown: 0.35
   - _attack: {fileID: 11400000, guid: 0d5d33a21b60cd746bbf6e4dd8b93659, type: 2}
-    _cooldown: 1
-  _globalAttackCooldown: 1.2
+    _cooldown: 0.8
+  _globalAttackCooldown: 0.45
   _currentAttackCooldown: 0
   _minRangeStat:
-    _baseValue: 5
+    _baseValue: 4
     _bonusValue: 0
     _multiplier: 0
   _maxRangeStat:
-    _baseValue: 18
+    _baseValue: 20
     _bonusValue: 0
     _multiplier: 0
 --- !u!114 &8383550019217405398

@@ -160,7 +160,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy
   _healthStat:
-    _baseValue: 50
+    _baseValue: 45
     _bonusValue: 0
     _multiplier: 0
   _damageStat:
@@ -192,7 +192,7 @@ MonoBehaviour:
   _target: {fileID: 0}
   _attacks:
   - _attack: {fileID: 11400000, guid: fd080cf48813a6641b09acf9199c6596, type: 2}
-    _cooldown: 0.5
+    _cooldown: 1.2
   _globalAttackCooldown: 0.25
   _currentAttackCooldown: 0
   _minRangeStat:
@@ -223,6 +223,7 @@ MonoBehaviour:
   _maxHealth: 0
   _healthbar: {fileID: 0}
   _entity: {fileID: 0}
+  _dead: 0
 --- !u!114 &6442993101502607528
 MonoBehaviour:
   m_ObjectHideFlags: 0
