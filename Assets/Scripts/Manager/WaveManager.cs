@@ -25,7 +25,10 @@ public class WaveManager : MonoBehaviour
     [SerializeField]
     private int _enemiesLeftInWave;
 
-    public static WaveManager Instance;
+    [SerializeField]
+    private bool _waveCompleted;
+    
+    public static WaveManager Instance { get; private set; }
 
     private bool _spawning;
     private bool _finishedSpawning;
@@ -67,12 +70,18 @@ public class WaveManager : MonoBehaviour
     private void OnDestroy()
     {
         EntityHealth.EntityDies -= DecreaseEnemies;
+        OnWaveEnded -= StartWave;
+        
+        if(Instance == this)
+            Instance = null;
     }
 
-    public void StartWave(int _ = 0)
+    void StartWave(int _ = 0)
     {
         if (_currentWave >= _waves.Count)
             return;
+
+        _waveCompleted = false;
 
         EnemyWave wave = _waves[_currentWave];
         _enemiesLeftInWave = Random.Range(wave.MinEnemies, wave.MaxEnemies + 1) + wave.GuaranteedSpawns.Count;
@@ -84,17 +93,13 @@ public class WaveManager : MonoBehaviour
 
     void DecreaseEnemies(Entity entity)
     {
-        if (entity is Enemy)
+        if (entity is Enemy && _enemiesLeftInWave > 0)
         {
             _enemiesLeftInWave--;
             ChangeEnemiesLeft?.Invoke(_enemiesLeftInWave);
         }
 
-        if (_enemiesLeftInWave <= 0 && !_spawning && _finishedSpawning)
-        {
-            _currentWave++;
-            OnWaveEnded?.Invoke(_currentWave);
-        }
+        CheckWaveCompletion();
     }
 
     public List<Enemy> SpawnedEnemies()
@@ -105,54 +110,60 @@ public class WaveManager : MonoBehaviour
 
     IEnumerator SpawnEnemies(EnemyWave wave)
     {
-        int spawned = 0;
-        int enemiesToSpawn = _enemiesLeftInWave;
+        int enemies = _enemiesLeftInWave - wave.GuaranteedSpawns.Count;
+
         _spawning = true;
         _finishedSpawning = false;
-        
-        while (spawned < enemiesToSpawn - wave.GuaranteedSpawns.Count)
+
+        for (int i = 0; i < enemies; i++)
         {
             yield return new WaitForSeconds(Random.Range(wave.MinSpawnDelay, wave.MaxSpawnDelay));
-            
-            Vector3 position = transform.position + 
-                               new Vector3(Random.Range(-30, 30) + 25, 3.5f, Random.Range(30, 30) + 25);
+
+            Vector3 position = transform.position + new Vector3(Random.Range(-30, 30) + 25, 3.5f,
+                                   Random.Range(-30, 30) + 25);
+
             SpawnEnemy(wave.GetRandomEnemy(), position);
-            spawned++;
         }
 
-        if (wave.GuaranteedSpawns.Count == 0)
+        if (wave.GuaranteedSpawns.Count > 0)
         {
-            _spawning = false;
-            _finishedSpawning = true;
-            yield break;
-        }
-        
-        yield return new WaitForSeconds(wave.GuaranteedSpawnDelay);
-
-        foreach (Enemy enemy in wave.GuaranteedSpawns)
-        {
-            Vector3 position = transform.position + 
-                               new Vector3(Random.Range(-30, 30) + 25, 3.5f, Random.Range(30, 30) + 25);
-            SpawnEnemy(enemy, position);
-            spawned++;
-
-            if (spawned >= enemiesToSpawn + wave.GuaranteedSpawns.Count)
-            {
-                _spawning = false;
-                _finishedSpawning = true;
-                yield break;
-            }
-
             yield return new WaitForSeconds(wave.GuaranteedSpawnDelay);
+
+            for (int i = 0; i < wave.GuaranteedSpawns.Count; i++)
+            {
+                Enemy enemy = wave.GuaranteedSpawns[i];
+                Vector3 position = transform.position + new Vector3(Random.Range(-30, 30) + 25,
+                    3.5f, Random.Range(-30, 30) + 25);
+
+                SpawnEnemy(enemy, position);
+
+                if (i < wave.GuaranteedSpawns.Count - 1)
+                    yield return new WaitForSeconds(wave.GuaranteedSpawnDelay);
+            }
         }
-        
+
         _spawning = false;
         _finishedSpawning = true;
+
+        CheckWaveCompletion();
     }
 
     void SpawnEnemy(Enemy enemy, Vector3 position)
     {
         Instantiate(_spawnParticles, position, Quaternion.identity);
         Instantiate(enemy, position, Quaternion.identity);
+    }
+    
+    void CheckWaveCompletion()
+    {
+        if (_waveCompleted)
+            return;
+        
+        if (_enemiesLeftInWave <= 0 && !_spawning && _finishedSpawning)
+        {
+            _waveCompleted = true;
+            _currentWave++;
+            OnWaveEnded?.Invoke(_currentWave);
+        }
     }
 }
