@@ -221,6 +221,7 @@ MonoBehaviour:
   _maxHealth: 0
   _healthbar: {fileID: 0}
   _entity: {fileID: 0}
+  _dead: 0
 --- !u!114 &6442993101502607528
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10257,7 +10258,7 @@ ParticleSystem:
       serializedVersion: 2
       minMaxState: 0
       minColor: {r: 1, g: 1, b: 1, a: 1}
-      maxColor: {r: 0.7587352, g: 0, b: 1, a: 1}
+      maxColor: {r: 0.9477112, g: 0.7311321, b: 1, a: 1}
       maxGradient:
         serializedVersion: 2
         key0: {r: 1, g: 1, b: 1, a: 1}
@@ -10321,7 +10322,7 @@ ParticleSystem:
     startSize:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 20
+      scalar: 25
       minScalar: 1
       maxCurve:
         serializedVersion: 2
@@ -14841,7 +14842,7 @@ ParticleSystemRenderer:
   m_MaskInteraction: 0
   m_RenderMode: 2
   m_MeshDistribution: 0
-  m_SortMode: 0
+  m_SortMode: 1
   m_MinParticleSize: 0
   m_MaxParticleSize: 0.5
   m_CameraVelocityScale: 0
