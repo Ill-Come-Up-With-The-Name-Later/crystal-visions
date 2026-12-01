@@ -111,11 +111,13 @@ public class EntityHealth : MonoBehaviour
 
         if (_entity is Crystal && source is Player)
             return;
+
+        float finalDamage = (float)(damage * (1.0 - _entity.DamageResistanceStat.Value));
         
         if(source is Player)
-            OnAttackedByPlayer?.Invoke(damage);
+            OnAttackedByPlayer?.Invoke(finalDamage);
         
-        _currentHealth = Math.Max(_currentHealth - damage, 0);
+        _currentHealth = Math.Max(_currentHealth - finalDamage, 0);
         
         if(_damageParticle != null)
             Instantiate(_damageParticle, _entity.transform.position, Quaternion.identity);
@@ -125,7 +127,7 @@ public class EntityHealth : MonoBehaviour
             if (_entity.GetComponentInChildren<ContestedHealth>() != null)
             {
                 ContestedHealth health = _entity.GetComponentInChildren<ContestedHealth>();
-                health.DamageContestedHealth(damage * 1.5f, source);
+                health.DamageContestedHealth(finalDamage * 1.5f, source);
                 
                 if(health.ContestedHealthAmount <= 0)
                     Die();
@@ -141,9 +143,9 @@ public class EntityHealth : MonoBehaviour
         
         StartCoroutine(MakeInvulnerable(_entity.HitInvulnerabilityStat.Value));
         
-        OnDamageTaken?.Invoke(damage);
+        OnDamageTaken?.Invoke(finalDamage);
         OnHealthChanges?.Invoke();
-        DamageTakenAdditionalInfo?.Invoke(damage, _entity, source);
+        DamageTakenAdditionalInfo?.Invoke(finalDamage, _entity, source);
     }
 
     public void Heal(float heal, HealReason reason)

@@ -28,6 +28,10 @@ public class Entity : MonoBehaviour
     protected EntityStat _knockbackResistanceStat;
     public EntityStat KnockbackResistanceStat { get { return _knockbackResistanceStat; } }
     
+    [SerializeField]
+    protected EntityStat _damageResistanceStat;
+    public EntityStat DamageResistanceStat { get { return _damageResistanceStat; } }
+    
     [Header("Debug (Do not edit)")]
     [SerializeField]
     protected EntityHealth _health;
