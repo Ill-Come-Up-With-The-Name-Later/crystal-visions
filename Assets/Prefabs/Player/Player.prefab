@@ -150,11 +150,11 @@ MonoBehaviour:
     _bonusValue: 0
     _multiplier: 0
   _speedStat:
-    _baseValue: 8.5
+    _baseValue: 8.7
     _bonusValue: 0
     _multiplier: 0
   _hitInvulnerabilityStat:
-    _baseValue: 0.07
+    _baseValue: 0.1
     _bonusValue: 0
     _multiplier: 0
   _knockbackResistanceStat:
@@ -175,6 +175,7 @@ MonoBehaviour:
     _baseValue: 5
     _bonusValue: 0
     _multiplier: 0
+  _jumpBuffer: 0
 --- !u!114 &2320326540943064410
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -210,6 +211,7 @@ MonoBehaviour:
   _maxHealth: 0
   _healthbar: {fileID: 0}
   _entity: {fileID: 0}
+  _dead: 0
 --- !u!114 &497606523217731412
 MonoBehaviour:
   m_ObjectHideFlags: 0
