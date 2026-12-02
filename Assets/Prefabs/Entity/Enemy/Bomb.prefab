@@ -5050,6 +5050,10 @@ MonoBehaviour:
     _baseValue: 0.66
     _bonusValue: 0
     _multiplier: 0
+  _damageResistanceStat:
+    _baseValue: 0
+    _bonusValue: 0
+    _multiplier: 0
   _health: {fileID: 0}
   _timeSinceLastDamage: 0
   _rigidbody: {fileID: 0}
@@ -5067,7 +5071,7 @@ MonoBehaviour:
     _bonusValue: 0
     _multiplier: 0
   _maxRangeStat:
-    _baseValue: 7
+    _baseValue: 7.5
     _bonusValue: 0
     _multiplier: 0
 --- !u!114 &8383550019217405398

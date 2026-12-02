@@ -79,7 +79,7 @@ public class Player : Entity
         if ((Input.GetKeyDown(KeyCode.Space) && OnGround()) || (_jumpBuffer && OnGround()))
             Jump();
         else if (Input.GetKeyDown(KeyCode.Space) && 
-                 (transform.position.y < 0.7f && _rigidbody.linearVelocity.y < 0))
+                 (transform.position.y < 0.725f && _rigidbody.linearVelocity.y < 0))
             _jumpBuffer = true;
         
         _health.Heal(_healthRegeneration.Value * Time.deltaTime, EntityHealth.HealReason.Regeneration);

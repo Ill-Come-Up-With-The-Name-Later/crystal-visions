@@ -13,4 +13,4 @@ MonoBehaviour:
   m_Name: PlayerLaserAttack
   m_EditorClassIdentifier: Assembly-CSharp::PlayerLaserAttack
   _damageMultiplier: 2.5
-  _rangeMultiplier: 2.25
+  _rangeMultiplier: 2.75

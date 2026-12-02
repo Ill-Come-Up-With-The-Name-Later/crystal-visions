@@ -34,7 +34,7 @@ public class MoveTowardsCrystal : State
                 enemy.Rigidbody.MovePosition(enemy.Rigidbody.position +
                                              Vector3.Normalize(dir) * enemy.SpeedStat.Value * deltaTime);
                 Quaternion rot = Quaternion.LookRotation(dir);
-                enemy.transform.rotation *= rot;
+                enemy.transform.rotation = rot;
             }
         }
     }

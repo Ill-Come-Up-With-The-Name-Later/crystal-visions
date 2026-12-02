@@ -104,7 +104,7 @@ public class CaligneaBoss : MonoBehaviour
 
     void ReducePatience(float damage)
     {
-        _currentPatience = Math.Max(0, _currentPatience - (damage * 0.005f));
+        _currentPatience = Math.Max(0, _currentPatience - (damage * 0.00625f));
         OnPatienceChange?.Invoke(_currentPatience);
     }
 
