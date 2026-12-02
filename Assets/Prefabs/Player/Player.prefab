@@ -247,7 +247,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerAimAssist
   _active: 0
   _fov: 25
-  _strength: 0.5
+  _strength: 0.66
   _range: 50
   _player: {fileID: 0}
   _target: {fileID: 0}
