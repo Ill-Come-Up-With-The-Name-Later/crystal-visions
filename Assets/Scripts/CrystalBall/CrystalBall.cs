@@ -163,6 +163,9 @@ public class CrystalBall : MonoBehaviour
             return;
         }
 
+        if (GameManager.Instance.Paused)
+            return;
+
         AttackContext context = new AttackContext(_owner.Camera.transform.forward.normalized,
             transform.position);
         
