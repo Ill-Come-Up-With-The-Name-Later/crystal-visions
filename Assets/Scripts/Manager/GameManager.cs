@@ -101,8 +101,8 @@ public class GameManager : MonoBehaviour
 
     void TogglePause(bool paused)
     {
-        Time.timeScale = paused ? 0 : 1;
         Cursor.lockState = paused ? CursorLockMode.None : CursorLockMode.Locked;
+        Time.timeScale = paused ? 0 : 1;
     }
 
     void SetBoss(CaligneaBoss boss)
