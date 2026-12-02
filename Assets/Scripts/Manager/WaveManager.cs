@@ -152,10 +152,19 @@ public class WaveManager : MonoBehaviour
 
     private Vector3 RandomPosition()
     {
-        Vector2 pos = Random.insideUnitCircle * new Vector2(Random.Range(_minSpawnRadius, _maxSpawnRadius),
+        Vector2 pos = PositionOnUnitCircleEdge() * new Vector2(Random.Range(_minSpawnRadius, _maxSpawnRadius),
                           Random.Range(_minSpawnRadius, _maxSpawnRadius));
         
         return new Vector3(pos.x, 3f, pos.y);
+    }
+
+    private Vector2 PositionOnUnitCircleEdge()
+    {
+        float angle = Random.Range(0f, 360f);
+        float x = Mathf.Cos(Mathf.Deg2Rad * angle);
+        float y = Mathf.Sin(Mathf.Deg2Rad * angle);
+        
+        return new Vector2(x, y);
     }
 
     void SpawnEnemy(Enemy enemy, Vector3 position)
