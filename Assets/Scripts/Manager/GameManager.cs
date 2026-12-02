@@ -122,6 +122,7 @@ public class GameManager : MonoBehaviour
     {
         //Debug.Log("Player has lost");
         _lost = true;
+        _paused = true;
         OnLoss?.Invoke();
         Time.timeScale = 0;
     }
@@ -130,6 +131,7 @@ public class GameManager : MonoBehaviour
     {
         //Debug.Log("Player has won");
         _won = true;
+        _paused = true;
         OnWin?.Invoke();
         Time.timeScale = 0;
     }
