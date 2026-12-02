@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -55,6 +56,7 @@ public class PlayerInterface : MonoBehaviour
     private VisualElement _pauseDisplay;
 
     private Image _specialImage;
+    private Image _crystalIcon;
     
     private List<Image> _modeImages = new List<Image>();
 
@@ -93,6 +95,7 @@ public class PlayerInterface : MonoBehaviour
         _specialImage = _document.rootVisualElement.Q<Image>("SpecialImage");
 
         _pauseDisplay = _document.rootVisualElement.Q<VisualElement>("PauseBackground");
+        _crystalIcon = _document.rootVisualElement.Q<Image>("CrystalIcon");
         
         if(_playerHealthBar == null)
             Debug.LogError("No Player Health Bar found");
@@ -133,6 +136,9 @@ public class PlayerInterface : MonoBehaviour
         if(_pauseDisplay == null)
             Debug.LogError("Pause Display not found");
         
+        if(_crystalIcon == null)
+            Debug.LogError("Crystal Icon not found");
+        
         _modeImages.Add(_burstIcon);
         _modeImages.Add(_beamIcon);
         
@@ -169,6 +175,7 @@ public class PlayerInterface : MonoBehaviour
         CaligneaBoss.OnBossSpawned += ShowBossMeters;
         CaligneaBoss.OnPatienceExpires += ShowFakeLetter;
         _gameManager.OnPauseToggle += TogglePauseUI;
+        _crystal.Health.OnDamageTaken += ShowCrystalIcon;
         
         UpdateWave(_waveManager.CurrentWave);
         UpdateCrystalBallUI(_crystalBall.CurrentModeIndex);
@@ -188,6 +195,7 @@ public class PlayerInterface : MonoBehaviour
         CaligneaBoss.OnBossSpawned -= ShowBossMeters;
         CaligneaBoss.OnPatienceExpires -= ShowFakeLetter;
         _gameManager.OnPauseToggle -= TogglePauseUI;
+        _crystal.Health.OnDamageTaken -= ShowCrystalIcon;
 
         if (_boss != null)
         {
@@ -197,6 +205,18 @@ public class PlayerInterface : MonoBehaviour
 
         _enemiesLeftLabel.text = "Enemies Left:";
         _waveLabel.text = "Wave:";
+    }
+
+    void ShowCrystalIcon(float damage)
+    {
+        StartCoroutine(FlashIcon());
+    }
+
+    IEnumerator FlashIcon()
+    {
+        _crystalIcon.style.display = DisplayStyle.Flex;
+        yield return new WaitForSeconds(0.45f);
+        _crystalIcon.style.display = DisplayStyle.None;
     }
 
     void TogglePauseUI(bool paused)
