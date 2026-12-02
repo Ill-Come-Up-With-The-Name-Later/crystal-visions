@@ -103,7 +103,7 @@ public class Player : Entity
         float currentHealthPercent = _health.CurrentHealth / _health.MaxHealth;
         
         _damageStat.BonusValue = _damageStat.BaseValue * (1f - crystalHealthPercent) * 2f;
-        _speedStat.BonusValue = (_speedStat.BaseValue * (1f - crystalHealthPercent)) * 0.4f;
+        _speedStat.BonusValue = (_speedStat.BaseValue * (1f - crystalHealthPercent)) * 0.66f;
         _healthRegeneration.BonusValue = _healthRegeneration.BaseValue * (1f - crystalHealthPercent);
         _damageStat.Multiplier = (1f - currentHealthPercent) * 0.8f;
     }

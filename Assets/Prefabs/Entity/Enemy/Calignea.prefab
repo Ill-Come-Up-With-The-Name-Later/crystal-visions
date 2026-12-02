@@ -172,7 +172,7 @@ MonoBehaviour:
     _bonusValue: 0
     _multiplier: 0
   _hitInvulnerabilityStat:
-    _baseValue: 0.07
+    _baseValue: 0.09
     _bonusValue: 0
     _multiplier: 0
   _knockbackResistanceStat:
@@ -180,7 +180,7 @@ MonoBehaviour:
     _bonusValue: 0
     _multiplier: 0
   _damageResistanceStat:
-    _baseValue: 0.1
+    _baseValue: 0.15
     _bonusValue: 0
     _multiplier: 0
   _health: {fileID: 0}

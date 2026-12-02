@@ -150,7 +150,7 @@ MonoBehaviour:
     _bonusValue: 0
     _multiplier: 0
   _speedStat:
-    _baseValue: 8.7
+    _baseValue: 9
     _bonusValue: 0
     _multiplier: 0
   _hitInvulnerabilityStat:
