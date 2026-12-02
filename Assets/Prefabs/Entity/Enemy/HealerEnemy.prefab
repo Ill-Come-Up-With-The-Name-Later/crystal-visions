@@ -164,7 +164,7 @@ MonoBehaviour:
     _bonusValue: 0
     _multiplier: 0
   _damageStat:
-    _baseValue: 12
+    _baseValue: 15
     _bonusValue: 0
     _multiplier: 0
   _attackRangeStat:
@@ -184,7 +184,7 @@ MonoBehaviour:
     _bonusValue: 0
     _multiplier: 0
   _damageResistanceStat:
-    _baseValue: 0
+    _baseValue: 0.2
     _bonusValue: 0
     _multiplier: 0
   _health: {fileID: 0}

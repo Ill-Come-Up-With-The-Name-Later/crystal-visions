@@ -195,7 +195,7 @@ MonoBehaviour:
     _cooldown: 0.3
   - _attack: {fileID: 11400000, guid: 0d5d33a21b60cd746bbf6e4dd8b93659, type: 2}
     _cooldown: 0.66
-  _globalAttackCooldown: 0.45
+  _globalAttackCooldown: 0.1
   _currentAttackCooldown: 0
   _minRangeStat:
     _baseValue: 4

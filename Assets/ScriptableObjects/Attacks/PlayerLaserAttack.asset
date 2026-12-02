@@ -12,3 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5d5c945cf368445cafda33aad805e166, type: 3}
   m_Name: PlayerLaserAttack
   m_EditorClassIdentifier: Assembly-CSharp::PlayerLaserAttack
+  _damageMultiplier: 2.5
+  _rangeMultiplier: 2.25

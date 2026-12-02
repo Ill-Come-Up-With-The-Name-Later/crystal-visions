@@ -13,3 +13,6 @@ MonoBehaviour:
   m_Name: PlayerLifestealBeam
   m_EditorClassIdentifier: Assembly-CSharp::PlayerLifestealLaser
   _healBeam: {fileID: 4940757493287886873, guid: 7aba53b4d4fa600448976dd267e77d11, type: 3}
+  _damageMultiplier: 2
+  _rangeMultiplier: 1
+  _healingMultiplier: 0.5

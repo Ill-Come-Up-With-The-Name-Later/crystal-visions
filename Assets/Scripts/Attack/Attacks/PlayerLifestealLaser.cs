@@ -8,6 +8,15 @@ public class PlayerLifestealLaser : Attack
     [SerializeField]
     private HealBeam _healBeam;
     
+    [SerializeField]
+    private float _damageMultiplier;
+    
+    [SerializeField]
+    private float _rangeMultiplier;
+    
+    [SerializeField]
+    private float _healingMultiplier;
+    
     public override void PerformAttack(Entity source, AttackContext context = null)
     {
         if (source is Player player)
@@ -16,8 +25,8 @@ public class PlayerLifestealLaser : Attack
             
             if (crystalBall != null)
             {
-                float range = source.AttackRangeStat.Value * 2;
-                float damage = source.DamageStat.Value / 2f;
+                float range = source.AttackRangeStat.Value * _rangeMultiplier;
+                float damage = source.DamageStat.Value * _damageMultiplier;
         
                 RaycastHit[] hits;
                 
@@ -39,13 +48,13 @@ public class PlayerLifestealLaser : Attack
                     if (hitObject.GetComponent<Hurtbox>() != null)
                     {
                         Entity hitEntity = hitObject.GetComponent<Hurtbox>().Parent;
-                        hitEntity.Health.TakeDamage(damage * 2.75f, source);
+                        hitEntity.Health.TakeDamage(damage * _damageMultiplier, source);
                         
                         HealBeam beam = Instantiate(_healBeam, source.transform.position, Quaternion.identity)
                             .GetComponent<HealBeam>();
                         beam.Source = hitEntity;
                         beam.Target = source;
-                        beam.HealAmount = damage / 2;
+                        beam.HealAmount = damage * _healingMultiplier;
                         
                         beam.Heal();
                         
@@ -53,7 +62,7 @@ public class PlayerLifestealLaser : Attack
                             .GetComponent<HealBeam>();
                         beam2.Source = hitEntity;
                         beam2.Target = GameManager.Instance.Crystal;
-                        beam2.HealAmount = damage / 2;
+                        beam2.HealAmount = damage * _healingMultiplier;
                         
                         beam2.Heal();
                     }

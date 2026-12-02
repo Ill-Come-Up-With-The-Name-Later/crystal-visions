@@ -5,6 +5,13 @@ using UnityEngine;
 [CreateAssetMenu(menuName = "Attacks/Hitscan/Player Laser")]
 public class PlayerLaserAttack : Attack
 {
+    [Header("Attack Settings")]
+    [SerializeField]
+    private float _damageMultiplier;
+    
+    [SerializeField]
+    private float _rangeMultiplier;
+    
     public override void PerformAttack(Entity source, AttackContext context = null)
     {
         if (source is Player player)
@@ -13,8 +20,8 @@ public class PlayerLaserAttack : Attack
             
             if (crystalBall != null)
             {
-                float range = source.AttackRangeStat.Value * 3.5f;
-                float damage = source.DamageStat.Value;
+                float range = source.AttackRangeStat.Value * _rangeMultiplier;
+                float damage = source.DamageStat.Value * _damageMultiplier;
         
                 RaycastHit[] hits;
                 
@@ -36,7 +43,7 @@ public class PlayerLaserAttack : Attack
                     if (hitObject.GetComponent<Hurtbox>() != null)
                     {
                         Entity hitEntity = hitObject.GetComponent<Hurtbox>().Parent;
-                        hitEntity.Health.TakeDamage(damage * 3, source);
+                        hitEntity.Health.TakeDamage(damage, source);
                     }
                 }
                 
