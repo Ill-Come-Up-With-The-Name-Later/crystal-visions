@@ -13,7 +13,7 @@ public class PlayerLaserAttack : Attack
             
             if (crystalBall != null)
             {
-                float range = source.AttackRangeStat.Value * 3;
+                float range = source.AttackRangeStat.Value * 3.5f;
                 float damage = source.DamageStat.Value;
         
                 RaycastHit[] hits;

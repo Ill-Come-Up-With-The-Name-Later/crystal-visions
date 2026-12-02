@@ -156,7 +156,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ExplosiveProjectile
   _maxLifespan: 3
-  _speed: 40
+  _speed: 45
   _hasGravity: 0
   _rigidbody: {fileID: 0}
   _source: {fileID: 0}
