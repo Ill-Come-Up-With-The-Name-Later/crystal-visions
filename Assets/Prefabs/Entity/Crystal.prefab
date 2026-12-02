@@ -533,7 +533,7 @@ MonoBehaviour:
     _bonusValue: 0
     _multiplier: 0
   _hitInvulnerabilityStat:
-    _baseValue: 0.45
+    _baseValue: 0.4
     _bonusValue: 0
     _multiplier: 0
   _knockbackResistanceStat:

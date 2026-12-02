@@ -183,6 +183,10 @@ MonoBehaviour:
     _baseValue: 0.2
     _bonusValue: 0
     _multiplier: 0
+  _damageResistanceStat:
+    _baseValue: 0
+    _bonusValue: 0
+    _multiplier: 0
   _health: {fileID: 0}
   _timeSinceLastDamage: 0
   _rigidbody: {fileID: 0}
@@ -192,7 +196,7 @@ MonoBehaviour:
   _target: {fileID: 0}
   _attacks:
   - _attack: {fileID: 11400000, guid: fd080cf48813a6641b09acf9199c6596, type: 2}
-    _cooldown: 1.2
+    _cooldown: 1
   _globalAttackCooldown: 0.25
   _currentAttackCooldown: 0
   _minRangeStat:
