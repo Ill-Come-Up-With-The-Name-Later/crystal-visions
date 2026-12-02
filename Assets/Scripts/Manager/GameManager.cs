@@ -102,6 +102,7 @@ public class GameManager : MonoBehaviour
     void TogglePause(bool paused)
     {
         Cursor.lockState = paused ? CursorLockMode.None : CursorLockMode.Locked;
+        Cursor.visible = paused;
         Time.timeScale = paused ? 0 : 1;
     }
 

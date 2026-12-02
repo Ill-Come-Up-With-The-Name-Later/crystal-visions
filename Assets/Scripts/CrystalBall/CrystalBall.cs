@@ -128,7 +128,7 @@ public class CrystalBall : MonoBehaviour
         if (Input.GetMouseButtonDown((int)MouseButton.Right))
             UseAttack(_current.Secondary);
 
-        if (Input.mouseScrollDelta.y != 0 && _canSwapMode)
+        if (Input.mouseScrollDelta.y != 0 && _canSwapMode && Time.timeScale > 0)
         {
             _currentIndex += (Input.mouseScrollDelta.y > 0 ? -1 : 1);
             _currentIndex = Math.Abs(_currentIndex) % _attackModes.Count;
@@ -175,7 +175,7 @@ public class CrystalBall : MonoBehaviour
     public bool CanUseAttack(Attack attack)
     {
         _attackCooldowns.TryGetValue(attack, out var cooldown);
-        return cooldown <= 0;
+        return cooldown <= 0 && Time.timeScale > 0;
     }
 
     public void HideLaserCoroutine()
