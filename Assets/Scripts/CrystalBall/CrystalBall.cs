@@ -157,7 +157,7 @@ public class CrystalBall : MonoBehaviour
 
     public void UseAttack(AttackAndCooldown attack)
     {
-        if (!CanUseAttack(attack.Attack))
+        if (!CanUseAttack(attack.Attack) && !GameManager.Instance.Paused) // Prevent pausing to spam particles upon resume
         {
             Instantiate(_failParticle, transform.position, Quaternion.identity);
             return;
