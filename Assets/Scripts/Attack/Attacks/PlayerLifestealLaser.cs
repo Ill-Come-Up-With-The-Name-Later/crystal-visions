@@ -48,7 +48,7 @@ public class PlayerLifestealLaser : Attack
                     if (hitObject.GetComponent<Hurtbox>() != null)
                     {
                         Entity hitEntity = hitObject.GetComponent<Hurtbox>().Parent;
-                        hitEntity.Health.TakeDamage(damage * _damageMultiplier, source);
+                        hitEntity.Health.TakeDamage(damage, source);
                         
                         HealBeam beam = Instantiate(_healBeam, source.transform.position, Quaternion.identity)
                             .GetComponent<HealBeam>();
