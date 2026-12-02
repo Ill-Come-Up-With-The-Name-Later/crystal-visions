@@ -134,6 +134,10 @@ MonoBehaviour:
     _baseValue: 0.85
     _bonusValue: 0
     _multiplier: 0
+  _damageResistanceStat:
+    _baseValue: 0
+    _bonusValue: 0
+    _multiplier: 0
   _health: {fileID: 0}
   _timeSinceLastDamage: 0
   _rigidbody: {fileID: 0}
@@ -409,6 +413,14 @@ PrefabInstance:
     - target: {fileID: 4731159015796758941, guid: 4a78e9b78a3c8dc4696e30f3fcca795c, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7948314945977076417, guid: 4a78e9b78a3c8dc4696e30f3fcca795c, type: 3}
+      propertyPath: m_Size.x
+      value: 1.75
+      objectReference: {fileID: 0}
+    - target: {fileID: 7948314945977076417, guid: 4a78e9b78a3c8dc4696e30f3fcca795c, type: 3}
+      propertyPath: m_Size.z
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

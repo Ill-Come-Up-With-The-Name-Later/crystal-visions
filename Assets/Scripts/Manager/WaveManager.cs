@@ -11,6 +11,13 @@ public class WaveManager : MonoBehaviour
     [SerializeField] 
     private List<EnemyWave> _waves;
 
+    [Header("Spawning Area")] 
+    [SerializeField]
+    private float _minSpawnRadius;
+    
+    [SerializeField]
+    private float _maxSpawnRadius;
+
     [Header("Spawning Particles")]
     [SerializeField]
     private ParticleSystem _spawnParticles;
@@ -119,10 +126,7 @@ public class WaveManager : MonoBehaviour
         {
             yield return new WaitForSeconds(Random.Range(wave.MinSpawnDelay, wave.MaxSpawnDelay));
 
-            Vector3 position = transform.position + new Vector3(Random.Range(-50, 50) + 35,
-                3f, Random.Range(-50, 50) + 35);
-
-            SpawnEnemy(wave.GetRandomEnemy(), position);
+            SpawnEnemy(wave.GetRandomEnemy(), RandomPosition());
         }
 
         if (wave.GuaranteedSpawns.Count > 0)
@@ -132,10 +136,8 @@ public class WaveManager : MonoBehaviour
             for (int i = 0; i < wave.GuaranteedSpawns.Count; i++)
             {
                 Enemy enemy = wave.GuaranteedSpawns[i];
-                Vector3 position = transform.position + new Vector3(Random.Range(-50, 50) + 35,
-                    3f, Random.Range(-50, 50) + 35);
 
-                SpawnEnemy(enemy, position);
+                SpawnEnemy(enemy, RandomPosition());
 
                 if (i < wave.GuaranteedSpawns.Count - 1)
                     yield return new WaitForSeconds(wave.GuaranteedSpawnDelay);
@@ -146,6 +148,14 @@ public class WaveManager : MonoBehaviour
         _finishedSpawning = true;
 
         CheckWaveCompletion();
+    }
+
+    private Vector3 RandomPosition()
+    {
+        Vector2 pos = Random.insideUnitCircle * new Vector2(Random.Range(_minSpawnRadius, _maxSpawnRadius),
+                          Random.Range(_minSpawnRadius, _maxSpawnRadius));
+        
+        return new Vector3(pos.x, 3f, pos.y);
     }
 
     void SpawnEnemy(Enemy enemy, Vector3 position)

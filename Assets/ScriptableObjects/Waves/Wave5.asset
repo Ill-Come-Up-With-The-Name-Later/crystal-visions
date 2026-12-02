@@ -14,11 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyWave
   _enemies:
   - _enemy: {fileID: 957024150784282620, guid: 0d9707afe6998064080b10ef8fb54afc, type: 3}
+    _weight: 8
+  - _enemy: {fileID: 957024150784282620, guid: ba2bcbb20c2b95846abc44192affaae8, type: 3}
+    _weight: 1
+  - _enemy: {fileID: 957024150784282620, guid: 12dd309b42ca08546908e1ca730d0d36, type: 3}
     _weight: 1
   _guaranteedSpawns:
   - {fileID: 957024150784282620, guid: ad1de901eea6dd543b8c18ddd3b34497, type: 3}
-  _minEnemies: 3
-  _maxEnemies: 3
-  _minSpawnDelay: 0.5
-  _maxSpawnDelay: 1
-  _guaranteedSpawnDelay: 1
+  _minEnemies: 4
+  _maxEnemies: 5
+  _minSpawnDelay: 0.75
+  _maxSpawnDelay: 2
+  _guaranteedSpawnDelay: 3

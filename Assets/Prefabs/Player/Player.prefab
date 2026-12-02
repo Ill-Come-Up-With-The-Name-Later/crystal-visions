@@ -161,6 +161,10 @@ MonoBehaviour:
     _baseValue: 0.75
     _bonusValue: 0
     _multiplier: 0
+  _damageResistanceStat:
+    _baseValue: 0
+    _bonusValue: 0
+    _multiplier: 0
   _health: {fileID: 0}
   _timeSinceLastDamage: 0
   _rigidbody: {fileID: 0}
@@ -243,7 +247,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerAimAssist
   _active: 0
   _fov: 25
-  _strength: 1
+  _strength: 0.5
   _range: 35
   _player: {fileID: 0}
   _target: {fileID: 0}
@@ -500,7 +504,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerCamera
   _player: {fileID: 0}
-  _mouseSensitivity: 1250
+  _mouseSensitivity: 1150
   _maxAngle: 90
 --- !u!1001 &2588830792150999172
 PrefabInstance:
