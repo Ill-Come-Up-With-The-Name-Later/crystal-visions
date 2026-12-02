@@ -66,7 +66,7 @@ public class Player : Entity
     {
         base.Update();
 
-        if (Input.GetKeyDown(KeyCode.LeftControl))
+        if (Input.GetKeyDown(KeyCode.LeftControl) && !GameManager.Instance.Paused)
         {
             if (gameObject.GetComponent<PlayerAimAssist>() != null)
             {

@@ -19,6 +19,7 @@ public class GameManager : MonoBehaviour
 
     [SerializeField]
     private bool _paused;
+    public bool Paused => _paused;
     
     [SerializeField]
     private Player _player;
