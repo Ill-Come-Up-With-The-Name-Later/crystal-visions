@@ -52,6 +52,8 @@ public class PlayerInterface : MonoBehaviour
     private VisualElement _bossHealthBar;
     private VisualElement _bossPatienceBar;
 
+    private VisualElement _pauseDisplay;
+
     private Image _specialImage;
     
     private List<Image> _modeImages = new List<Image>();
@@ -89,6 +91,8 @@ public class PlayerInterface : MonoBehaviour
         _bossHealthBar = _document.rootVisualElement.Q<VisualElement>("CaligneaHealthBackground");
         _bossPatienceBar = _document.rootVisualElement.Q<VisualElement>("CaligneaPatienceBackground");
         _specialImage = _document.rootVisualElement.Q<Image>("SpecialImage");
+
+        _pauseDisplay = _document.rootVisualElement.Q<VisualElement>("PauseBackground");
         
         if(_playerHealthBar == null)
             Debug.LogError("No Player Health Bar found");
@@ -124,7 +128,10 @@ public class PlayerInterface : MonoBehaviour
             Debug.LogError("Boss Patience Bar not found");
         
         if(_specialImage == null)
-            Debug.LogError("Letter image not found");
+            Debug.LogError("Special image not found");
+        
+        if(_pauseDisplay == null)
+            Debug.LogError("Pause Display not found");
         
         _modeImages.Add(_burstIcon);
         _modeImages.Add(_beamIcon);
@@ -161,6 +168,7 @@ public class PlayerInterface : MonoBehaviour
         _crystalBall.OnModeChange += UpdateCrystalBallUI;
         CaligneaBoss.OnBossSpawned += ShowBossMeters;
         CaligneaBoss.OnPatienceExpires += ShowFakeLetter;
+        _gameManager.OnPauseToggle += TogglePauseUI;
         
         UpdateWave(_waveManager.CurrentWave);
         UpdateCrystalBallUI(_crystalBall.CurrentModeIndex);
@@ -179,6 +187,7 @@ public class PlayerInterface : MonoBehaviour
         _crystalBall.OnModeChange -= UpdateCrystalBallUI;
         CaligneaBoss.OnBossSpawned -= ShowBossMeters;
         CaligneaBoss.OnPatienceExpires -= ShowFakeLetter;
+        _gameManager.OnPauseToggle -= TogglePauseUI;
 
         if (_boss != null)
         {
@@ -188,6 +197,11 @@ public class PlayerInterface : MonoBehaviour
 
         _enemiesLeftLabel.text = "Enemies Left:";
         _waveLabel.text = "Wave:";
+    }
+
+    void TogglePauseUI(bool paused)
+    {
+        _pauseDisplay.style.display = paused ? DisplayStyle.Flex : DisplayStyle.None;
     }
 
     void UpdateCrosshair(bool aimAssist)

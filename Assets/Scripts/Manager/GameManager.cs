@@ -16,6 +16,9 @@ public class GameManager : MonoBehaviour
 
     [SerializeField]
     private bool _won;
+
+    [SerializeField]
+    private bool _paused;
     
     [SerializeField]
     private Player _player;
@@ -34,6 +37,8 @@ public class GameManager : MonoBehaviour
 
     public event Action OnLoss;
     public event Action OnWin;
+    
+    public event Action<bool> OnPauseToggle;
 
     void Awake()
     {
@@ -57,6 +62,7 @@ public class GameManager : MonoBehaviour
         _player.OnPlayerDeath += SetLost;
         _crystal.Health.OnDeath += SetLost;
         CaligneaBoss.OnBossSpawned += SetBoss;
+        OnPauseToggle += TogglePause;
         
         Time.timeScale = 1;
     }
@@ -69,7 +75,8 @@ public class GameManager : MonoBehaviour
         _player.OnPlayerDeath -= SetLost;
         _crystal.Health.OnDeath -= SetLost;
         CaligneaBoss.OnBossSpawned -= SetBoss;
-
+        OnPauseToggle -= TogglePause;
+        
         if (_boss != null)
             _boss.OnDeath -= SetWon;
     }
@@ -84,6 +91,18 @@ public class GameManager : MonoBehaviour
                 SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
             }
         }
+        
+        if (Input.GetKeyDown(KeyCode.Escape) && !(_won || _lost))
+        {
+            _paused = !_paused;
+            OnPauseToggle?.Invoke(_paused);
+        }
+    }
+
+    void TogglePause(bool paused)
+    {
+        Time.timeScale = paused ? 0 : 1;
+        Cursor.lockState = paused ? CursorLockMode.None : CursorLockMode.Locked;
     }
 
     void SetBoss(CaligneaBoss boss)

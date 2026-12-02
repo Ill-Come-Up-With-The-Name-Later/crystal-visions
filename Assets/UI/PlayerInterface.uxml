@@ -36,4 +36,7 @@
         <ui:VisualElement name="PatiencebarFill" style="flex-grow: 1; background-color: rgba(255, 211, 76, 0.29); position: absolute; height: 100%; width: 100%; -unity-text-align: upper-left;"/>
         <ui:Label text="Patience" name="Label" style="height: auto; top: auto; width: auto; font-size: 20px; background-color: rgba(0, 0, 0, 0); min-width: auto; max-width: none; -unity-text-align: middle-center; -unity-text-auto-size: best-fit 16px 48px; -unity-text-generator: advanced; align-self: center;"/>
     </ui:VisualElement>
+    <ui:VisualElement name="PauseBackground" style="flex-grow: 1; width: auto; height: auto; background-color: rgba(0, 0, 0, 0.29); position: relative; top: -7%; left: 0%; -unity-text-align: middle-center; align-items: center; min-width: 20%; max-width: 35%; min-height: 8%; max-height: 8%; justify-content: center; align-self: center; align-content: center; display: none;">
+        <ui:Label text="Paused: Press &apos;Esc&apos; to Resume" name="PauseText" style="height: 100%; top: auto; width: 100%; font-size: 52px; background-color: rgba(0, 0, 0, 0); color: rgb(219, 219, 219); position: absolute; -unity-text-align: middle-center; -unity-text-auto-size: best-fit 10px 100px; -unity-text-generator: advanced; flex-basis: auto; background-position-y: center; align-self: center; justify-content: center; align-items: center;"/>
+    </ui:VisualElement>
 </ui:UXML>
